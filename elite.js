@@ -1658,7 +1658,7 @@ function setDdlcStickersMod(enabled) {
   const startHop = (c, now) => {
     c.hop = { start: now, dur: rnd(460, 760), h: rnd(14, 38), dx: rnd(-8, 8), spin: rnd(-9, 9) };
     // yuri: chance to turn into the scary sticker, and she stays that way until the page is refreshed
-    if (c.isYuri && !yuriIsScary && Math.random() < 1 / 8) {
+    if (c.isYuri && !yuriIsScary && Math.random() < 1 / 24) {
       yuriIsScary = true;
       c.img.src = DDLC_STICKER_BASE + YURI_SCARY_FILE;
     }
@@ -1666,6 +1666,7 @@ function setDdlcStickersMod(enabled) {
   const chars = DDLC_STICKERS.map(file => {
     const slot = document.createElement('div');
     slot.className = 'ddlc-slot';
+    slot.style.willChange = 'transform';
     const img = document.createElement('img');
     img.alt = ''; img.draggable = false;
     img.addEventListener('load', () => img.classList.add('ready'));
@@ -1673,7 +1674,7 @@ function setDdlcStickersMod(enabled) {
     slot.append(img);
     wrap.append(slot);
     const c = {
-      slot, img, isYuri: file.startsWith('yuri'), hop: null, phase: rnd(0, 6.28), bobSpeed: rnd(1.3, 2.2), bobAmp: rnd(1.5, 3.4),
+      slot, img, offX: 0, isYuri: file.startsWith('yuri'), hop: null, phase: rnd(0, 6.28), bobSpeed: rnd(1.3, 2.2), bobAmp: rnd(1.5, 3.4),
       swaySpeed: rnd(.7, 1.3), swayAmp: rnd(1.2, 3), driftSpeed: rnd(.35, .7),
       nextHop: performance.now() + rnd(500, 3000)
     };
@@ -1682,8 +1683,12 @@ function setDdlcStickersMod(enabled) {
   });
   document.body.appendChild(wrap);
   const state = { el: wrap, raf: 0 };
+  let last = performance.now();
   const frame = now => {
     const t = now / 1000;
+    const dt = Math.min(.05, Math.max(0, (now - last) / 1000));
+    last = now;
+    const settle = 1 - Math.exp(-dt * 3.2);   // frame-rate independent ease for the post-landing slide back to rest
     for (const c of chars) {
       if (!c.hop && now >= c.nextHop) {
         startHop(c, now);
@@ -1693,24 +1698,34 @@ function setDdlcStickersMod(enabled) {
           if (other !== c && !other.hop) other.nextHop = now + rnd(80, 380);
         }
       }
+      // idle motion always runs; the hop is layered on top of it so nothing snaps when a hop starts or ends
       let y = Math.sin(t * c.bobSpeed + c.phase) * c.bobAmp;
       let x = Math.sin(t * c.driftSpeed + c.phase * 2.3) * 3;
       let rot = Math.sin(t * c.swaySpeed + c.phase * 1.7) * c.swayAmp;
       let sy = 1 + Math.sin(t * c.bobSpeed + c.phase) * .012;
+      c.offX += (0 - c.offX) * settle;           // landing offset eases back instead of teleporting
+      let hopX = 0;
       if (c.hop) {
         const hp = c.hop, p = (now - hp.start) / hp.dur;
-        if (p >= 1) { c.hop = null; c.nextHop = now + (Math.random() < .25 ? rnd(120, 300) : rnd(1400, 4600)); }
-        else if (p < .14) { sy = 1 - .1 * (p / .14); }
-        else if (p < .86) {
+        if (p >= 1) {
+          c.offX += hp.dx;                         // keep the spot she landed on, then ease home
+          c.hop = null;
+          c.nextHop = now + (Math.random() < .25 ? rnd(120, 300) : rnd(1400, 4600));
+        } else if (p < .14) {
+          sy *= 1 - .1 * (p / .14);
+        } else if (p < .86) {
           const q = (p - .14) / .72;
-          y = -4 * hp.h * q * (1 - q);
-          x += hp.dx * q; rot += hp.spin * Math.sin(q * Math.PI);
-          sy = .9 + .22 * Math.sin(q * Math.PI);
+          y += -4 * hp.h * q * (1 - q);
+          hopX = hp.dx * q;
+          rot += hp.spin * Math.sin(q * Math.PI);
+          sy *= .9 + .22 * Math.sin(q * Math.PI);
         } else {
           const k = (p - .86) / .14;
-          x += hp.dx; sy = 1 - .1 * (1 - k) * Math.cos(k * Math.PI * 2);
+          hopX = hp.dx;
+          sy *= 1 - .1 * (1 - k) * Math.cos(k * Math.PI * 2) * (1 - k * k);   // damped squash so it settles to exactly 1
         }
       }
+      x += c.offX + hopX;
       const sx = 1 / sy;
       c.slot.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
     }
