@@ -211,8 +211,10 @@ eliteMusic.apply();
 
 // --- EASY SETUP FOR IMAGE GRIDS ---
 const grid1Data = [
+  { title: "request games", img: "https://raw.githubusercontent.com/xxuep1/offline-game-thumbnails/main/googleformss.jpg", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/requestgames.html" },
   { title: "-3", img: "https://raw.githubusercontent.com/xxuep1/offline-game-thumbnails/main/minus33.jpg", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/-3__minus_3_.html" },
   { title: "-b", img: "https://raw.githubusercontent.com/xxuep1/offline-game-thumbnails/main/minusbb.jpe", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/-b__minus_b_.html" },
+  { title: "1", img: "https://raw.githubusercontent.com/xxuep1/offline-game-thumbnails/main/11.png", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/offline/1.html" },
   { title: "10 Minutes till Dawn", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/10-minutes-till-dawn_1x1.jpeg", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-HTML-Games-Pack/master/offline/10-minutes-till-dawn.html" },
   { title: "12 Mini Battles", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/12minibattles.png", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-HTML-Games-Pack/master/offline/12-mini-battles.html" },
   { title: "1 Date Danger", img: "https://raw.githubusercontent.com/xxuep1/offline-game-thumbnails/main/onedatedangerr.jpe", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/1_Date_Danger.html" },
@@ -239,6 +241,7 @@ const grid1Data = [
   { title: "A Small World Cup", img: "https://raw.githubusercontent.com/xxuep1/offline-game-thumbnails/main/asmallworldcupp.jpe", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/A_Small_World_Cup.html" },
   { title: "Abandoned", img: "https://raw.githubusercontent.com/xxuep1/offline-game-thumbnails/main/abandonedd.png", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/Abandoned.html" },
   { title: "Ace Attorney Investigations - Miles Edgeworth", img: "https://raw.githubusercontent.com/xxuep1/offline-game-thumbnails/main/aceattorneyy.jpe", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/Ace_Attorney_Investigations_-_Miles_Edgeworth.html" },
+  { title: "Adventure Capatalist", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/adventurecapatalistt.jpg", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/adventure-capatalist.html" },
   { title: "Age of War", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/ageofwar.jpeg", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-HTML-Games-Pack/master/offline/age-of-war.html" },
   { title: "Age of War 2", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/ageofwar2.jpg", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-HTML-Games-Pack/master/offline/age-of-war-2.html" },
   { title: "Ages of Conflict", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/agesofclonflictlogo.jpg", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-HTML-Games-Pack/master/offline/ages-of-conflict.html" },
@@ -281,6 +284,7 @@ const grid1Data = [
   { title: "Bow Masters", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/bowmasterssss.jpeg", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-HTML-Games-Pack/master/offline/bow-masters.html" },
   { title: "Boxing Random", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/boxingrandomm.jpeg", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-HTML-Games-Pack/master/offline/boxing-random.htm" },
   { title: "Breaking the Bank", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/breakingthebankk.jpg", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-HTML-Games-Pack/master/offline/breaking-the-bank.html" },
+  { title: "Brotato", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/brotatoo.jpg", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/brotato.html" },
   { title: "Bubble Shooter", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/bubbleshooterr.jpg", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-HTML-Games-Pack/master/offline/bubble-shooter.html" },
   { title: "Buckshot Roulette", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/buckshott.jpg", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/buckshot.html" },
   { title: "Candy Crush", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/candycrushh.jpe", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-HTML-Games-Pack/master/offline/candy-crush.html" },
@@ -1985,6 +1989,7 @@ const grid3Data = [
   { title: "Gn-Math", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/gnmathh.jpg", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/gn.html" },
   { title: "Horizon", img: "https://raw.githubusercontent.com/xxuep/xxuep-icons/main/horizonbigger.png", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/horizon.html" },
   { title: "HTML Editor", img: "https://raw.githubusercontent.com/xxuep/xxuep-icons/main/htmleditor.png", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/live-code-editor.html" },
+  { title: "Soundboard", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/myinstantss.jpg", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/soundboard.html" },
   { title: "Text to Speech", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/ttstool.png", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/tts.html" },
   { title: "T!tan (a, a)", img: "https://raw.githubusercontent.com/xxuep/xxuep-icons/main/titanlogo.png", htmlUrl: "https://raw.githubusercontent.com/sad-shady/sad-project/main/homework-2-27.html" },
   { title: "UGS", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/ugss.png", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/ugs.html" },
