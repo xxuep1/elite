@@ -1,3 +1,48 @@
+/* =====================================================================
+   EDIT ME - home page quotes + start-up update board (lives in elite.js so it also works inside about:blank cloaks)
+   ===================================================================== */
+window.ELITE_CONFIG = window.ELITE_CONFIG || {
+
+  /* home page quotes: picked at random (no repeats until all have shown)
+     and swapped on a timer. add, remove or reword anything in this list. */
+  quoteSeconds: 7,
+  quotes: [
+    "yarrrrrrr",
+    "yoo",
+    "wsp",
+    "hey",
+    "hi",
+    "people too busy to read these am i right",
+    "people nowadays talm bout some '2 man!!' js have fun dawg",
+    "marlon is NOT that good looking",
+    "happy thanksgiving",
+    "what is today",
+    "yo wait what is elite",
+    "yo chez/mav please actually make a website instead of stealing my games",
+    "yo teto lwk 👀",
+    "yo shut up",
+    "lwk jelly",
+    "im thankful for yams",
+    "yuri is so hot",
+    "ddlc yams 👀",
+  ],
+
+  /* update board popup shown when the site starts.
+     it shows once per "id" - change the id whenever you post a new update
+     so everybody sees it again. set alwaysShow to true to show it on every load. */
+  updates: {
+    id: 'update-1',
+    alwaysShow: true,    // true = pops up on every refresh
+    date: 'dec 5',
+    title: "what's new",
+    items: [
+      { title: 'merry christmas',         text: 'added snow annddd thats it' },
+      { title: 'added stuff',         text: 'fixed ddlc and added uh i dont remember' },
+      { title: 'national upd',         text: 'ddlc is popular boy humor and the whole game gon get ruined' },
+    ]
+  }
+};
+
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
       await navigator.serviceWorker.register("/uv/sw.js").catch(err => console.error("SW Registration failed:", err));
@@ -228,7 +273,7 @@ const grid1Data = [
   { title: "3D Bolt Master", img: "https://raw.githubusercontent.com/xxuep1/offline-game-thumbnails/main/3dboltmasterr.jpe", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/3D_Bolt_Master.html" },
   { title: "3D Bowling", img: "https://raw.githubusercontent.com/xxuep1/offline-game-thumbnails/main/3dbowlingg.jpe", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/3D_Bowling.html" },
   { title: "3D Flight Simulator", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/3dflight.jpeg", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-HTML-Games-Pack/master/offline/3D-flight-simulator.html" },
-  { title: "60 Seconds Reatomized", img: "https://raw.githubusercontent.com/xxuep1/offline-game-thumbnails/main/60secondss.jpe", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/60_Seconds__Reatomized.html" },
+  { title: "60 Seconds Reatomized (takes a min)", img: "https://raw.githubusercontent.com/xxuep1/offline-game-thumbnails/main/60secondss.jpe", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/60_Seconds__Reatomized.html" },
   { title: "64 in 1 NES", img: "https://raw.githubusercontent.com/xxuep1/offline-game-thumbnails/main/64in11.jpe", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/64_in_1_NES.html" },
   { title: "8ball Classic", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/8ballclassiclogo.jpg", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-HTML-Games-Pack/master/offline/8-ball-classic.html" },
   { title: "8 Ball Pool", img: "https://raw.githubusercontent.com/xxuep1/offline-game-thumbnails/main/8ballpooll.jpe", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/8_Ball_Pool.html" },
@@ -314,7 +359,6 @@ const grid1Data = [
   { title: "Deltarune", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/deltarunee.jpg", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/deltarune.html" },
   { title: "Demolition Derby Crash Racing", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/demolitionderbyy.jpe", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-Single-File-Games/master/offline/demolition-derby-crash-racing.html" },
   { title: "Doki Doki Literature Club", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/dokidokii.jpe", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/Doki_Doki_Literature_Club.html" },
-  { title: "Doki Doki Literature Club Plus", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/ddlcpluss.jpe", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/doki-doki-plus.html" },
   { title: "Doodle Jump", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/doodlejumpp.jpe", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-Single-File-Games/master/offline/doodle-jump.html" },
   { title: "Draw Climber", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/drawclimberr.jpe", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-Single-File-Games/master/offline/draw-climber.html" },
   { title: "Dreadhead Parkour", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/dreadheadparkourr.jpe", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-Single-File-Games/master/offline/dreadhead-parkour.htm" },
@@ -515,7 +559,7 @@ const grid1Data = [
   { title: "Snail Bob 6", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/snailbob66.jpe", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-Single-File-Games/master/offline/snail-bob-6.html" },
   { title: "Snail Bob 7", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/snailbob77.jpe", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-Single-File-Games/master/offline/snail-bob-7.html" },
   { title: "Snail Bob 8", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/snailbob88.jpe", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-Single-File-Games/master/offline/snail-bob-8.html" },
-  { title: "Snow Rider", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/snowriderr.jpe", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-Single-File-Games/master/offline/snow-rider.htm" },
+  { title: "Snow Rider", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/snowriderr.jpe", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/snowrider.html" },
   { title: "Snow Road", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/snowroadd.jpe", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-Single-File-Games/master/offline/snow-road.htm" },
   { title: "Snowball.io", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/snowballioo.png", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-Single-File-Games/master/offline/snowball-io.html" },
   { title: "Soccer Bros", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/soccerbross.jpe", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-Single-File-Games/master/offline/soccer-bros.html" },
@@ -1990,9 +2034,10 @@ const grid3Data = [
   { title: "Gn-Math", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/gnmathh.jpg", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/gn.html" },
   { title: "Horizon", img: "https://raw.githubusercontent.com/xxuep/xxuep-icons/main/horizonbigger.png", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/horizon.html" },
   { title: "HTML Editor", img: "https://raw.githubusercontent.com/xxuep/xxuep-icons/main/htmleditor.png", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/live-code-editor.html" },
+  { title: "Single File", img: "https://raw.githubusercontent.com/xxuep1/offline-game-thumbnails/main/singlefileee.jpg", htmlUrl: "https://raw.githubusercontent.com/CoolDude2349/Offline-HTML-Games-Pack/master/single-file.html" },
   { title: "Soundboard", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/myinstantss.jpg", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/soundboard.html" },
   { title: "Text to Speech", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/ttstool.png", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/tts.html" },
-  { title: "T!tan (a, a)", img: "https://raw.githubusercontent.com/xxuep/xxuep-icons/main/titanlogo.png", htmlUrl: "https://raw.githubusercontent.com/sad-shady/sad-project/main/homework-2-27.html" },
+  { title: "T!tan (a, a)", img: "https://raw.githubusercontent.com/xxuep1/offline-game-thumbnails/main/t!tanchristmas.png", htmlUrl: "https://raw.githubusercontent.com/sad-shady/sad-project/main/homework-2-27.html" },
   { title: "UGS", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/ugss.png", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/ugs.html" },
   { title: "Zetify", img: "https://raw.githubusercontent.com/xxuep/offline-game-thumbnails/main/zetifyy.png", htmlUrl: "https://raw.githubusercontent.com/xxuep1/randomgames/main/zetify.html" },
 ];
@@ -2332,7 +2377,7 @@ function initDesktop() {
   };
 }
 
-/* ---------- home quotes (edit the list in index.html > ELITE_CONFIG) ---------- */
+/* ---------- home quotes (edit the list in ELITE_CONFIG at the top of this file) ---------- */
 function homeQuotes() {
   const C = window.ELITE_CONFIG || {}, list = (C.quotes || []).filter(s => typeof s === 'string' && s.trim());
   const box = q('#homeQuote'), txt = q('#homeQuoteText');
@@ -2357,7 +2402,7 @@ function homeQuotes() {
   if (list.length > 1) setInterval(() => show(false), Math.max(1, +C.quoteSeconds || 5) * 1000);
 }
 
-/* ---------- update board popup (edit it in index.html > ELITE_CONFIG) ---------- */
+/* ---------- update board popup (edit it in ELITE_CONFIG at the top of this file) ---------- */
 function updateBoard() {
   const U = (window.ELITE_CONFIG || {}).updates;
   if (!U || !Array.isArray(U.items) || !U.items.length) return;
@@ -2415,4 +2460,101 @@ if (sp) { const g = mk('div', 'settings-group', '<label>Layout</label>'); g.styl
   rs.onclick = () => { set('elite_tab_icon', ICONS[0]); set('elite_tab_name', 'elite'); favicon(ICONS[0]); document.title = 'Home - Classroom'; nm.value = ''; cu.value = ''; mark(); };
   t.append(grid, nm, cu, rs); mark();
   sp.insertBefore(t, mods || null); }
+})();
+/* ==========================================================================
+   FALLING SNOW  (matched to the Gilla loading-screen reference video)
+   - pure white, fully opaque, hard-edged square flakes (no blur / no fade)
+   - 3 flake sizes (tiny / medium / big); bigger flakes fall faster (parallax)
+   - flakes fall in whole-pixel STEPS: they sit still, then drop exactly one
+     grid pixel (same step for every size). Bigger flakes just step more often.
+   - tiny 1px sideways wobble, no smooth sway
+   - spread evenly across the whole screen, respawning at the top
+   >>> To turn it on/off, change SNOW_ENABLED. <<<
+   ========================================================================== */
+const SNOW_ENABLED = true;
+
+(() => {
+  if (!SNOW_ENABLED) return;
+
+  // Measured from the video at 854x480. Everything scales up on bigger screens.
+  const REF_W = 854, REF_H = 480;
+  const SNOW = {
+    refCount: 58,       // flakes on screen at 854x480
+    maxCount: 220,      // safety cap for huge screens
+    maxScale: 2.5,      // biggest the flakes are allowed to grow with screen size
+    grid: 4,            // one "pixel" step, in px at 854 wide (every drop is exactly this far)
+    wobble: 10,          // sideways wobble in whole pixels
+    types: [            // size = px at 854 wide, speed = px/sec at 854 wide
+      { weight: 0.10, size: 3, speed: 22 },   // tiny, slow
+      { weight: 0.45, size: 4, speed: 38 },   // medium
+      { weight: 0.45, size: 7, speed: 66 }    // big, fastest
+    ],
+    speedJitter: 0.3    // +/- random speed variation per flake
+  };
+
+  const canvas = document.createElement('canvas');
+  canvas.id = 'eliteSnow';
+  canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9000;image-rendering:pixelated;';
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+
+  let W = 0, H = 0, S = 1, P = 4, target = 0, flakes = [], last = performance.now();
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  function pickType() {
+    let r = Math.random();
+    for (const t of SNOW.types) { if ((r -= t.weight) <= 0) return t; }
+    return SNOW.types[SNOW.types.length - 1];
+  }
+
+  function makeFlake(anywhere) {
+    const t = pickType();
+    const size = Math.max(1, Math.round(t.size * S));
+    const speed = t.speed * S * (1 + rand(-SNOW.speedJitter, SNOW.speedJitter));
+    const every = P / speed;                        // seconds between one-pixel drops
+    return {
+      x: Math.round(Math.random() * W / P) * P,
+      y: (anywhere ? Math.floor(Math.random() * H / P) : -Math.ceil((size + Math.random() * 40 * S) / P)) * P,
+      size,
+      every,                        // how long it sits before dropping one step
+      stepTimer: Math.random() * every,
+      wob: 0,                       // current wobble offset (whole px)
+      wobTimer: rand(0, 0.35),      // time until next wobble change
+      wobEvery: rand(0.12, 0.4)
+    };
+  }
+
+  function resize() {
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W; canvas.height = H;          // 1:1 so edges stay razor sharp
+    ctx.imageSmoothingEnabled = false;
+    S = Math.min(SNOW.maxScale, Math.max(1, W / REF_W));
+    P = Math.max(1, Math.round(SNOW.grid * S));     // grid pixel size on this screen
+    // keep the same density as the video: count follows screen area, flake size follows S
+    target = Math.min(SNOW.maxCount, Math.round(SNOW.refCount * (W * H) / (REF_W * REF_H) / (S * S)));
+    while (flakes.length < target) flakes.push(makeFlake(true));
+    if (flakes.length > target) flakes.length = target;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#fff';                         // pure white, fully opaque
+    for (const f of flakes) {
+      f.stepTimer -= dt;
+      while (f.stepTimer <= 0) { f.y += P; f.stepTimer += f.every; }   // drop exactly one pixel, no sliding
+      f.wobTimer -= dt;
+      if (f.wobTimer <= 0) {                        // hop a whole pixel, never a smooth sway
+        f.wobTimer = f.wobEvery;
+        f.wob = Math.round(rand(-SNOW.wobble, SNOW.wobble));
+      }
+      if (f.y > H) { Object.assign(f, makeFlake(false)); continue; }
+      // y only ever changes in whole grid steps, so nothing moves smoothly
+      ctx.fillRect(Math.round(f.x + f.wob), Math.round(f.y), f.size, f.size);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
